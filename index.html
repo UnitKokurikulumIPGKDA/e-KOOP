@@ -547,6 +547,28 @@ const CONFIG = {
   'use strict';
 
   /* ---------- Utiliti ---------- */
+  /* Tetapan lalai lama (kampus salah). Jika helaian Tetapan masih menyimpan nilai
+     ini, paparan akan memaparkan nilai yang betul tanpa perlu deploy semula backend.
+     Nilai yang telah diubah oleh pentadbir TIDAK disentuh. */
+  const TETAPAN_LAMA = {
+    alamat: "Koperasi IPGKDA, IPG Kampus Dato' Razali Ismail, 21030 Kuala Terengganu",
+    lat: 5.4226876,
+    lng: 103.0565047
+  };
+  const TETAPAN_BETUL = {
+    alamat: 'Koperasi IPGKDA, IPG Kampus Darul Aman, Bandar Darul Aman, 06000 Jitra, Kedah',
+    lat: '6.245833',
+    lng: '100.432783'
+  };
+  const normTeks = (v) => String(v === null || v === undefined ? '' : v).toLowerCase().replace(/[^a-z0-9]/g, '');
+  function betulkanTetapan(t) {
+    if (!t) return t;
+    if (normTeks(t.alamat) === normTeks(TETAPAN_LAMA.alamat)) t.alamat = TETAPAN_BETUL.alamat;
+    if (Math.abs(num(t.lat) - TETAPAN_LAMA.lat) < 0.0008) t.lat = TETAPAN_BETUL.lat;
+    if (Math.abs(num(t.lng) - TETAPAN_LAMA.lng) < 0.0008) t.lng = TETAPAN_BETUL.lng;
+    return t;
+  }
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const esc = (v) => String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rm = (sen) => 'RM ' + (Math.round(Number(sen) || 0) / 100).toFixed(2);
@@ -1730,7 +1752,7 @@ const CONFIG = {
     };
     try {
       await rpc('adminTetapanSimpan', data);
-      S.tetapan = await rpc('tetapan');
+      S.tetapan = betulkanTetapan(await rpc('tetapan'));
       toast('Tetapan disimpan.');
       draw(); afterDraw();
     } catch (ex) { toast(ex.message, true); }
@@ -1746,7 +1768,7 @@ const CONFIG = {
 
   async function muatPandangan() {
     if (S.view === 'kedai' || S.view === 'checkout') {
-      if (!S.tetapan) S.tetapan = await rpc('tetapan');
+      if (!S.tetapan) S.tetapan = betulkanTetapan(await rpc('tetapan'));
       if (!S.katalog) S.katalog = await rpc('katalog');
     } else if (S.view === 'jejak') {
       if (S.kod) await muatJejak(S.kod);
@@ -1754,7 +1776,7 @@ const CONFIG = {
       if (S.sesi) await muatShopper();
     } else if (S.view === 'admin') {
       if (S.sesi && isAdmin()) {
-        if (!S.tetapan) S.tetapan = await rpc('tetapan');
+        if (!S.tetapan) S.tetapan = betulkanTetapan(await rpc('tetapan'));
         S.data.tabLoading = true;
         try { await muatAdmin(S.tab); } catch (e) { S.data.tabRalat = e.message; }
         S.data.tabLoading = false;
