@@ -297,7 +297,7 @@
    ================================================================== */
 const CONFIG = {
   BACKEND_URL: 'https://script.google.com/macros/s/AKfycbws8aac6HBvStzd7QjXnnDyBiWdqAIHy_6fiHsIw_UODeSXQlT9LFYhLf_Sizyot29yyA/exec',
-  FRONTEND_ORIGIN: 'https://unitkokurikulumipgkda.github.io/e-KOOP/',
+  FRONTEND_ORIGIN: 'https://unitkokurikulumipgkda.github.io',
   VERSION: '1.0.0'
 };
 
@@ -622,7 +622,7 @@ const CONFIG = {
     if (!el || typeof window.L === 'undefined') return null;
     if (S.map && S.mapKey === key && S.map.getContainer() === el) return S.map;
     teardownPeta();
-    const c = pusat || [5.3302, 103.1408];
+    const c = pusat || [6.245833, 100.432783];
     S.map = window.L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(c, zoom || 15);
     S.mapBaru = true;
     window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -708,7 +708,7 @@ const CONFIG = {
       '</div></header>' +
       '<main>' + pandangan() + '</main>' +
       '<footer class="footer"><div class="wrap-page"><div class="inner">' +
-        '<span>&copy; ' + new Date().getFullYear() + ' ' + esc((S.tetapan && S.tetapan.namaKoperasi) || 'Koperasi IPGKDA') + ' · ' + esc((S.tetapan && S.tetapan.alamat) || 'Kampus Dato\' Razali Ismail, Kuala Terengganu') + '</span>' +
+        '<span>&copy; ' + new Date().getFullYear() + ' ' + esc((S.tetapan && S.tetapan.namaKoperasi) || 'Koperasi IPGKDA') + ' · ' + esc((S.tetapan && S.tetapan.alamat) || 'IPG Kampus Darul Aman, Jitra, Kedah') + '</span>' +
         '<span class="small">Dijana dengan Google Apps Script, Google Sheets &amp; GitHub Pages · versi ' + esc(CONFIG.VERSION) + '</span>' +
       '</div></div></footer>' +
       (S.view === 'kedai' && bilTroli() ? '<button class="mobile-cart" data-act="troli"><span><span class="pill">' + bilTroli() + '</span> &nbsp;' + rm(jumlahTroli()) + '</span><span>Lihat troli</span></button>' : '');
