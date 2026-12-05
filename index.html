@@ -36,6 +36,7 @@
   html, body { margin: 0; padding: 0; }
 
   body {
+    -webkit-tap-highlight-color: transparent;
     background: var(--krim);
     color: var(--teks);
     font-family: var(--font-teks);
@@ -167,7 +168,7 @@
   .produk-nama { font-family: var(--font-tajuk); font-weight: 700; font-size: 14.5px; margin-top: 3px; }
   .produk-desc { font-size: 12px; color: var(--teks-lembut); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .produk-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
-  .price-tag { display: inline-block; background: var(--marigold); color: var(--marigold-teks); font-family: var(--font-tajuk); font-weight: 800; font-size: 15px; padding: 4px 10px; border-radius: 8px; clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%); padding-left: 12px; }
+  .price-tag { display: inline-block; white-space: nowrap; background: var(--marigold); color: var(--marigold-teks); font-family: var(--font-tajuk); font-weight: 800; font-size: 15px; padding: 4px 10px; border-radius: 8px; clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%); padding-left: 12px; }
   .unit { font-size: 11px; color: var(--teks-lembut); }
   .stok-rendah { position: absolute; top: 8px; right: 8px; background: var(--merah); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 600; }
   .stok-habis { position: absolute; inset: 0; background: rgba(250, 246, 238, 0.78); display: grid; place-items: center; font-weight: 600; font-size: 13px; }
@@ -424,13 +425,118 @@ const CONFIG = {
   .gambar-pratonton { width: 96px; height: 96px; border: 2px solid var(--sempadan); border-radius: 12px; background: var(--kertas); display: grid; place-items: center; overflow: hidden; color: var(--teks-lembut); font-size: 11px; text-align: center; flex: 0 0 auto; }
   .gambar-pratonton img { width: 100%; height: 100%; object-fit: cover; }
   .header-actions .btn { white-space: nowrap; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 480px) {
-    .site-header .bar { gap: 8px; }
+  .nama-pendek, .label-pendek { display: none; }
+  /* Aksesibiliti: fokus jelas & gerakan dikurangkan */
+  :focus-visible { outline: 3px solid rgba(31, 107, 74, 0.45); outline-offset: 2px; border-radius: 8px; }
+  .chips::-webkit-scrollbar, .tabs::-webkit-scrollbar, .mobile-nav::-webkit-scrollbar { display: none; }
+  .chips, .tabs, .mobile-nav { scrollbar-width: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ---------- Mudah alih (≤560px) ---------- */
+  @media (max-width: 560px) {
+    .site-header .wrap-page { padding: 0 12px; }
+    .site-header .bar { gap: 8px; height: 56px; }
     .brand-mark { width: 36px; height: 36px; font-size: 16px; }
-    .brand-name { font-size: 13px; }
+    .brand-name { font-size: 13.5px; }
     .brand-sub { display: none; }
     .header-actions { gap: 6px; }
-    .header-actions .btn { padding: 6px 10px; font-size: 12.5px; max-width: 112px; }
+    .header-actions .btn { padding: 7px 10px; font-size: 12.5px; max-width: 120px; }
+    .nama-penuh, .label-penuh { display: none; }
+    .nama-pendek, .label-pendek { display: inline; }
+    .jadual-produk table { min-width: 0; }
+    .jadual-produk th:nth-child(2), .jadual-produk td:nth-child(2),
+    .jadual-produk th:nth-child(5), .jadual-produk td:nth-child(5) { display: none; }
+    .jadual-produk th, .jadual-produk td { padding: 9px 8px; font-size: 12.5px; }
+    .jadual-produk .aksi-baris { gap: 4px; }
+    .mobile-nav { padding: 2px 0 8px; }
+    .mobile-nav a { padding: 8px 12px; font-size: 13px; min-height: 36px; display: inline-flex; align-items: center; }
+
+    .wrap-page { padding: 0 14px; }
+    .section { padding: 22px 0; }
+    .section-title { font-size: 21px; }
+
+    .hero-grid { padding: 24px 0 26px; gap: 20px; }
+    .hero h1 { font-size: 30px; margin-top: 12px; }
+    .hero p.lead { font-size: 14.5px; margin-top: 12px; }
+    .hero-cta { margin-top: 18px; gap: 8px; }
+    .hero-cta .btn { flex: 1 1 auto; }
+    .trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+    .trust .row { display: grid; justify-items: start; gap: 6px; }
+    .trust .dot { width: 30px; height: 30px; font-size: 12px; }
+    .trust strong { font-size: 12px; }
+    .trust small { font-size: 11px; line-height: 1.3; }
+    .resit-contoh { padding: 16px; border-radius: 18px; }
+    .resit-jumlah strong { font-size: 20px; }
+
+    .toolbar { gap: 10px; margin-bottom: 12px; }
+    .search { flex-basis: 100%; max-width: none; }
+    .chips { margin: 0 -14px; padding: 4px 14px 8px; scroll-snap-type: x proximity; }
+    .chip { padding: 9px 14px; min-height: 36px; scroll-snap-align: start; }
+
+    /* Katalog sebagai senarai mendatar ala aplikasi pesanan */
+    .grid-produk { grid-template-columns: 1fr; gap: 10px; }
+    .produk { flex-direction: row; align-items: stretch; border-radius: 14px; }
+    .produk:hover { transform: none; }
+    .produk-visual { width: 92px; flex: 0 0 92px; height: auto; min-height: 96px; font-size: 28px; }
+    .produk-visual img { height: 100%; }
+    .produk-body { padding: 11px 12px 12px; min-width: 0; }
+    .produk-kategori { font-size: 10px; }
+    .produk-nama { font-size: 14.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .produk-desc { display: none; }
+    .produk-foot { padding-top: 8px; align-items: center; }
+    .price-tag { font-size: 14px; padding: 3px 9px 3px 11px; }
+    .unit { font-size: 10.5px; }
+    .stok-rendah { top: 6px; right: 6px; }
+    .stepper button { width: 34px; height: 34px; font-size: 17px; }
+    .produk .btn-sm { min-height: 36px; padding: 8px 14px; }
+
+    .btn { min-height: 42px; }
+    .btn-sm { min-height: 34px; }
+    .btn-lg { min-height: 48px; font-size: 15px; }
+    .btn-icon { width: 40px; height: 40px; min-height: 40px; }
+    input, select, textarea { font-size: 16px; padding: 11px 12px; }
+    .radio-row label { padding: 12px; }
+
+    .tabs { margin: 0 -14px 14px; padding: 0 14px; scroll-snap-type: x proximity; }
+    .tabs button { padding: 12px; min-height: 44px; scroll-snap-align: start; }
+
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    table { min-width: 540px; }
+
+    .timeline .dot { width: 26px; height: 26px; font-size: 10px; }
+    .timeline .t { font-size: 9.5px; }
+    .timeline .time { font-size: 9px; }
+
+    .map { height: 260px; }
+    .map-empty { height: 180px; }
+
+    .mobile-cart { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 13px 16px; border-radius: 14px; font-size: 14.5px; }
+    main.ada-troli-mobil { padding-bottom: 84px; }
+    #toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+    .modal { padding: 10px; }
+    .modal-card { margin: 10px 0; border-radius: 16px; }
+    .modal-foot { position: sticky; bottom: 0; background: var(--krim); border-radius: 0 0 14px 14px; }
+
+    .drawer { border-left: 0; }
+    .drawer-foot { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .drawer-head, .drawer-body { padding-left: 16px; padding-right: 16px; }
+
+    .stats { gap: 10px; }
+    .stat { padding: 12px; }
+    .stat .v { font-size: 21px; }
+    .kod-besar { font-size: 26px; }
+    .tugasan { padding: 12px 14px; }
+    .footer { margin-top: 36px; }
+    .footer .inner { padding: 20px 0; }
+  }
+  @media (max-width: 380px) {
+    .brand-name { font-size: 12.5px; }
+    .header-actions .btn { padding: 7px 9px; font-size: 12px; max-width: 96px; }
+    .hero h1 { font-size: 27px; }
+    .produk-visual { flex-basis: 84px; width: 84px; }
   }
 </style>
 <script>
@@ -690,7 +796,9 @@ const CONFIG = {
   }
   function butangAkaun() {
     if (!S.sesi) return '<a class="btn btn-outline btn-sm" href="#/masuk">Log masuk</a>';
-    return '<button class="btn btn-outline btn-sm" data-act="akaun">' + esc((S.pengguna && S.pengguna.nama) || 'Akaun') + '</button>';
+    const nama = String((S.pengguna && S.pengguna.nama) || 'Akaun').trim();
+    const pendek = nama.split(/\s+/)[0];
+    return '<button class="btn btn-outline btn-sm" data-act="akaun" aria-label="Akaun ' + esc(nama) + '"><span class="nama-penuh">' + esc(nama) + '</span><span class="nama-pendek">' + esc(pendek) + '</span></button>';
   }
   function draw() {
     const app = $('#app');
@@ -706,7 +814,7 @@ const CONFIG = {
         '</div>' +
         '<nav class="mobile-nav">' + nav() + '</nav>' +
       '</div></header>' +
-      '<main>' + pandangan() + '</main>' +
+      '<main' + (S.view === 'kedai' && bilTroli() ? ' class="ada-troli-mobil"' : '') + '>' + pandangan() + '</main>' +
       '<footer class="footer"><div class="wrap-page"><div class="inner">' +
         '<span>&copy; ' + new Date().getFullYear() + ' ' + esc((S.tetapan && S.tetapan.namaKoperasi) || 'Koperasi IPGKDA') + ' · ' + esc((S.tetapan && S.tetapan.alamat) || 'IPG Kampus Darul Aman, Jitra, Kedah') + '</span>' +
         '<span class="small">Dijana dengan Google Apps Script, Google Sheets &amp; GitHub Pages · versi ' + esc(CONFIG.VERSION) + '</span>' +
@@ -959,11 +1067,11 @@ const CONFIG = {
   }
   /* ---------- Pandangan: Jejak pesanan ---------- */
   const LANGKAH = [
-    { k: 'menunggu', label: 'Pesanan dihantar', medan: 'tarikh' },
-    { k: 'diterima', label: 'Diterima shopper', medan: 'tarikhDiterima' },
-    { k: 'diambil', label: 'Barang diambil', medan: 'tarikhDiambil' },
-    { k: 'dalam_perjalanan', label: 'Dalam perjalanan', medan: 'tarikhJalan' },
-    { k: 'dihantar', label: 'Sampai', medan: 'tarikhDihantar' }
+    { k: 'menunggu', label: 'Pesanan dihantar', pendek: 'Dihantar', medan: 'tarikh' },
+    { k: 'diterima', label: 'Diterima shopper', pendek: 'Diterima', medan: 'tarikhDiterima' },
+    { k: 'diambil', label: 'Barang diambil', pendek: 'Diambil', medan: 'tarikhDiambil' },
+    { k: 'dalam_perjalanan', label: 'Dalam perjalanan', pendek: 'Di jalan', medan: 'tarikhJalan' },
+    { k: 'dihantar', label: 'Sampai', pendek: 'Sampai', medan: 'tarikhDihantar' }
   ];
 
   function pandanganJejak() {
@@ -1035,7 +1143,7 @@ const CONFIG = {
         '<div class="rail">' + (i ? '<i class="' + (i <= idx ? 'done' : '') + '"></i>' : '<i style="background:transparent"></i>') +
         '<span class="dot ' + cls + '">' + dot + '</span>' +
         (i < LANGKAH.length - 1 ? '<i class="' + (i < idx ? 'done' : '') + '"></i>' : '<i style="background:transparent"></i>') + '</div>' +
-        '<div class="t">' + l.label + '</div><div class="time">' + esc(jamMy(p[l.medan])) + '</div></div>';
+        '<div class="t"><span class="label-penuh">' + l.label + '</span><span class="label-pendek">' + l.pendek + '</span></div><div class="time">' + esc(jamMy(p[l.medan])) + '</div></div>';
     }).join('') + '</div>';
   }
   function shopperHtml(s) {
@@ -1345,7 +1453,7 @@ const CONFIG = {
         (folder ? '<p class="hint">Gambar disimpan di Drive: <a href="' + esc(folder.url) + '" target="_blank" rel="noopener">' + esc(folder.nama) + '</a>' +
           (folder.sub && folder.sub.length ? ' · subfolder: ' + folder.sub.map((x) => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nama) + '</a>').join(', ') : '') + '</p>' : '') +
       '</div><button class="btn btn-sm" data-act="produk-baru">Tambah produk</button></div>' +
-      (senarai.length ? '<div class="table-wrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th class="num">Harga</th><th class="num">Stok</th><th>Status</th><th></th></tr></thead><tbody>' +
+      (senarai.length ? '<div class="table-wrap jadual-produk"><table><thead><tr><th>Produk</th><th>Kategori</th><th class="num">Harga</th><th class="num">Stok</th><th>Status</th><th></th></tr></thead><tbody>' +
         senarai.map((p) => '<tr><td><strong>' + esc(p.nama) + '</strong><div class="tiny muted">' + esc(p.unit) + '</div></td><td class="small">' + esc(p.kategori) + '</td><td class="num">' + rm(p.hargaSen) + '</td>' +
           '<td class="num"><span class="' + (num(p.stok) <= 5 ? 'badge merah' : '') + '">' + num(p.stok) + '</span></td>' +
           '<td>' + (p.aktif ? '<span class="badge hijau">Dijual</span>' : '<span class="badge">Nyahaktif</span>') + '</td>' +
